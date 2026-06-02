@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.controls.Tile?>
+<?import atlantafx.base.layout.InputGroup?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.podigua.janitor.controller.CleanFormController"
+            prefHeight="370.0" prefWidth="550.0">
+    <VBox AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+        <children>
+            <VBox VBox.vgrow="ALWAYS">
+                <children>
+                    <TabPane styleClass="classic">
+                        <tabs>
+                            <Tab text="通用" closable="false">
+                                <VBox>
+                                    <Tile title="名称">
+                                        <action>
+                                            <TextField fx:id="name" promptText="请输入名称" prefWidth="350"/>
+                                        </action>
+                                    </Tile>
+                                    <Tile title="文件夹">
+                                        <action>
+                                            <InputGroup prefWidth="350">
+                                                <TextField fx:id="folder" HBox.hgrow="ALWAYS" promptText="请选择文件夹"
+                                                           editable="false"/>
+                                                <Button>
+                                                    <graphic>
+                                                        <FontIcon iconLiteral="eva-folder-outline"
+                                                                  onMouseClicked="#onSelectFolder"
+                                                                  styleClass="button-icon"/>
+                                                    </graphic>
+                                                </Button>
+                                            </InputGroup>
+                                        </action>
+                                    </Tile>
+                                </VBox>
+                            </Tab>
+                            <Tab text="保留规则" closable="false">
+                                <VBox spacing="5">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <TextField fx:id="include" promptText="请输入保留规则，如 **/src、**/*.{java,xml}、**/pom.xml"  HBox.hgrow="ALWAYS" onKeyReleased="#onIncludeKeyReleased"/>
+                                    </HBox>
+                                    <ListView fx:id="includes" styleClass="bordered,edge-to-edge" editable="true"/>
+                                </VBox>
+                            </Tab>
+                            <Tab text="删除规则" closable="false">
+                                <VBox spacing="5">
+                                    <HBox alignment="CENTER_LEFT">
+                                        <TextField fx:id="exclude" promptText="请输入删除规则，如 **/.DS_Store、**/node_modules、**/*.{log,tmp}、**/__pycache__"  HBox.hgrow="ALWAYS" onKeyReleased="#onExcludeKeyReleased"/>
+                                    </HBox>
+                                    <ListView fx:id="excludes" styleClass="bordered,edge-to-edge" editable="true"/>
+                                </VBox>
+                            </Tab>
+                        </tabs>
+                    </TabPane>
+                </children>
+            </VBox>
+
+            <HBox alignment="CENTER_RIGHT" spacing="5">
+                <padding>
+                    <Insets right="10" top="10" bottom="10"/>
+                </padding>
+                <Button text="取消" styleClass="button-outlined" onAction="#onCancel">
+                    <graphic>
+                        <FontIcon iconLiteral="eva-close-outline"/>
+                    </graphic>
+                </Button>
+                <Button text="保存" styleClass="accent,button-outlined" onAction="#onSave">
+                    <graphic>
+                        <FontIcon iconLiteral="eva-save-outline"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </children>
+    </VBox>
+</AnchorPane>

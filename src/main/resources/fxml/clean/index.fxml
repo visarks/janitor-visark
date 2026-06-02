@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+<BorderPane stylesheets="@../../css/main.css" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.podigua.janitor.controller.CleanController"
+            prefHeight="400.0" prefWidth="600.0">
+    <left>
+        <VBox prefWidth="280" style="-fx-border-width: 0 2 0 0;-fx-border-color: -color-bg-overlay">
+            <padding>
+                <Insets top="8" right="8" bottom="8" left="8"/>
+            </padding>
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <Label text="文件清理" style="-fx-font-weight: bold"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button styleClass="button-icon,flat" onAction="#addConfig">
+                    <graphic>
+                        <FontIcon iconLiteral="eva-plus"/>
+                    </graphic>
+                </Button>
+            </HBox>
+            <Separator style="-fx-padding: 8 0"/>
+            <ListView fx:id="properties" styleClass="bordered,edge-to-edge" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox>
+            <padding>
+                <Insets top="8" right="8" bottom="8" left="8"/>
+            </padding>
+            <children>
+                <HBox alignment="CENTER_RIGHT" spacing="5">
+                    <children>
+                        <Button fx:id="scanButton" text="扫 描" onAction="#start" styleClass="accent">
+                            <graphic>
+                                <FontIcon iconLiteral="fltfmz-play-24"/>
+                            </graphic>
+                        </Button>
+                        <Button fx:id="stopButton" text="停 止" onAction="#stop" styleClass="danger" visible="false" managed="false">
+                            <graphic>
+                                <FontIcon iconLiteral="fltfmz-stop-24"/>
+                            </graphic>
+                        </Button>
+                        <Button fx:id="deleteButton" text="删 除" onAction="#delete" styleClass="danger" disable="true">
+                            <graphic>
+                                <FontIcon iconLiteral="fltfal-delete-24"/>
+                            </graphic>
+                        </Button>
+                    </children>
+                </HBox>
+                <Separator style="-fx-padding: 8 0"/>
+                   <TableView fx:id="tableView" styleClass="bordered,edge-to-edge,striped" VBox.vgrow="ALWAYS">
+                       <columnResizePolicy>
+                           <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                       </columnResizePolicy>
+                       <columns>
+                           <TableColumn fx:id="fileName" text="文件名">
+                               <cellValueFactory>
+                                   <PropertyValueFactory property="filename"/>
+                               </cellValueFactory>
+                           </TableColumn>
+                           <TableColumn fx:id="modifyTime" text="最后修改时间" prefWidth="180" maxWidth="180" minWidth="180">
+                               <cellValueFactory>
+                                   <PropertyValueFactory property="modifyTime"/>
+                               </cellValueFactory>
+                           </TableColumn>
+                           <TableColumn fx:id="size" text="大小" prefWidth="80" maxWidth="80" minWidth="80">
+                               <cellValueFactory>
+                                   <PropertyValueFactory property="size"/>
+                               </cellValueFactory>
+                           </TableColumn>
+                       </columns>
+                   </TableView>
+                   <VBox alignment="CENTER_LEFT" style="-fx-padding: 5 0;" spacing="5">
+                       <children>
+                           <ProgressBar fx:id="progressBar" styleClass="small" progress="0.0"/>
+                           <Label fx:id="log" alignment="CENTER_LEFT"/>
+                       </children>
+                   </VBox>
+            </children>
+        </VBox>
+    </center>
+
+</BorderPane>

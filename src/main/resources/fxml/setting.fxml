@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.controls.Tile?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.*?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            stylesheets="@../css/main.css"
+            fx:controller="com.podigua.janitor.controller.SettingController"
+            prefHeight="400.0" prefWidth="600.0" >
+    <VBox AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+        <Tile title="主题">
+            <action>
+                <ChoiceBox fx:id="theme" prefWidth="220">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Primer Light"/>
+                            <String fx:value="Primer Dark"/>
+                            <String fx:value="Nord Light"/>
+                            <String fx:value="Nord Dark"/>
+                            <String fx:value="Cupertino Light"/>
+                            <String fx:value="Cupertino Dark"/>
+                            <String fx:value="Dracula"/>
+                        </FXCollections>
+                    </items>
+                </ChoiceBox>
+            </action>
+        </Tile>
+        <Tile title="源码">
+            <action>
+                <Hyperlink text="https://github.com/podigua/janitor-visark" />
+            </action>
+        </Tile>
+    </VBox>
+
+</AnchorPane>

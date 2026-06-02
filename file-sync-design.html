@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文件同步工具 - 界面设计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+            background: #fff;
+        }
+
+        /* 左侧配置列表 */
+        .sidebar {
+            width: 280px;
+            background: #fafafa;
+            border-right: 1px solid #e8e8e8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 16px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .btn-add {
+            width: 28px;
+            height: 28px;
+            border: 1px dashed #d9d9d9;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .btn-add:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        .config-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .config-item {
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            position: relative;
+        }
+
+        .config-item:hover {
+            background: #e6f7ff;
+        }
+
+        .config-item.active {
+            background: #e6f7ff;
+            border-color: #1890ff;
+        }
+
+        .config-item .name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            padding-right: 48px;
+        }
+
+        .config-item .path {
+            font-size: 12px;
+            color: #999;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .config-item .actions {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            display: none;
+            gap: 2px;
+        }
+
+        .config-item:hover .actions {
+            display: flex;
+        }
+
+        .config-item .actions button {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #999;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .config-item .actions button:hover {
+            background: #fff;
+            color: #1890ff;
+        }
+
+        .config-item .actions button.btn-delete:hover {
+            color: #ff4d4f;
+        }
+
+        /* 右侧主内容区 */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* 工具栏 */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background: #fff;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toolbar-center {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .toolbar-right {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .select-field {
+            height: 32px;
+            padding: 0 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            background: #fff;
+            cursor: pointer;
+            min-width: 180px;
+        }
+
+        .select-field:focus {
+            border-color: #1890ff;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .btn-icon:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        .btn-icon .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: #1890ff;
+            color: #fff;
+            font-size: 10px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn {
+            height: 32px;
+            padding: 0 16px;
+            border: 1px solid #d9d9d9;
+            background: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            border-color: #1890ff;
+            color: #1890ff;
+        }
+
+        .btn-primary {
+            background: #1890ff;
+            border-color: #1890ff;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #40a9ff;
+            border-color: #40a9ff;
+            color: #fff;
+        }
+
+        .btn-success {
+            background: #52c41a;
+            border-color: #52c41a;
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #73d13d;
+            border-color: #73d13d;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: #ff4d4f;
+            border-color: #ff4d4f;
+            color: #fff;
+        }
+
+        .btn-danger:hover {
+            background: #ff7875;
+            border-color: #ff7875;
+            color: #fff;
+        }
+
+        .view-toggle {
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .view-toggle .toggle-item {
+            padding: 6px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.2s;
+            color: #666;
+        }
+
+        .view-toggle .toggle-item.active {
+            background: #fff;
+            color: #1890ff;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* 树形对比区 */
+        .tree-compare {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            padding: 16px 20px;
+            gap: 16px;
+        }
+
+        .tree-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .tree-header {
+            padding: 10px 12px;
+            background: #fafafa;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .tree-header .path {
+            font-size: 11px;
+            color: #999;
+            font-weight: normal;
+        }
+
+        .tree-content {
+            flex: 1;
+            overflow: auto;
+            padding: 8px 0;
+        }
+
+        .tree-node {
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.1s;
+            min-height: 28px;
+        }
+
+        .tree-node:hover {
+            background: #f5f5f5;
+        }
+
+        .tree-node.selected {
+            background: #e6f7ff;
+        }
+
+        .tree-node.diff {
+            background: #fff7e6;
+        }
+
+        .tree-node.diff:hover {
+            background: #ffe7ba;
+        }
+
+        .tree-node.missing {
+            background: #fff1f0;
+        }
+
+        .tree-node.missing:hover {
+            background: #ffccc7;
+        }
+
+        .tree-indent {
+            width: 20px;
+            flex-shrink: 0;
+        }
+
+        .tree-arrow {
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 4px;
+            color: #999;
+            font-size: 10px;
+            transition: transform 0.2s;
+        }
+
+        .tree-arrow.expanded {
+            transform: rotate(90deg);
+        }
+
+        .tree-icon {
+            width: 16px;
+            height: 16px;
+            margin-right: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .tree-icon.folder {
+            color: #faad14;
+        }
+
+        .tree-icon.file {
+            color: #1890ff;
+        }
+
+        .tree-icon.blank {
+            color: transparent;
+        }
+
+        .tree-name {
+            flex: 1;
+            font-size: 13px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .tree-info {
+            font-size: 11px;
+            color: #999;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+
+        .tree-status {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-left: 8px;
+            flex-shrink: 0;
+        }
+
+        .tree-status.same {
+            background: #52c41a;
+        }
+
+        .tree-status.diff {
+            background: #faad14;
+        }
+
+        .tree-status.missing {
+            background: #ff4d4f;
+        }
+
+        /* 右键菜单 */
+        .context-menu {
+            position: fixed;
+            background: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            padding: 4px 0;
+            min-width: 160px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .context-menu.visible {
+            display: block;
+        }
+
+        .context-menu-item {
+            padding: 8px 12px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.1s;
+        }
+
+        .context-menu-item:hover {
+            background: #f5f5f5;
+        }
+
+        .context-menu-item .icon {
+            width: 16px;
+            text-align: center;
+            color: #666;
+        }
+
+        .context-menu-divider {
+            height: 1px;
+            background: #e8e8e8;
+            margin: 4px 0;
+        }
+
+        /* 模态框 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+
+        .modal-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 8px;
+            width: 480px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transform: scale(0.9);
+            transition: transform 0.2s;
+        }
+
+        .modal-overlay.visible .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #999;
+            font-size: 18px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            padding: 12px 20px;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 32px;
+            padding: 0 10px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-field:focus {
+            border-color: #1890ff;
+        }
+
+        /* 排除规则模态框 */
+        .exclude-modal .modal {
+            width: 520px;
+        }
+
+        .exclude-input-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .exclude-input-row .input-field {
+            flex: 1;
+        }
+
+        .exclude-list {
+            max-height: 240px;
+            overflow-y: auto;
+            border: 1px solid #e8e8e8;
+            border-radius: 4px;
+        }
+
+        .exclude-list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            transition: background 0.1s;
+        }
+
+        .exclude-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .exclude-list-item:hover {
+            background: #fafafa;
+        }
+
+        .exclude-list-item .rule-text {
+            flex: 1;
+            color: #333;
+        }
+
+        .exclude-list-item .btn-delete {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #999;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .exclude-list-item .btn-delete:hover {
+            background: #fff1f0;
+            color: #ff4d4f;
+        }
+
+        .exclude-empty {
+            padding: 24px;
+            text-align: center;
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* 状态栏 */
+        .status-bar {
+            height: 28px;
+            background: #fafafa;
+            border-top: 1px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            padding: 0 16px;
+            font-size: 11px;
+            color: #999;
+            gap: 20px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-dot.green { background: #52c41a; }
+        .status-dot.yellow { background: #faad14; }
+        .status-dot.red { background: #ff4d4f; }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f5f5f5;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d9d9d9;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #bfbfbf;
+        }
+
+        /* 按钮禁用状态 */
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn:disabled:hover {
+            border-color: #d9d9d9;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- 左侧配置列表 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h3>同步配置</h3>
+                <button class="btn-add" onclick="showAddModal()" title="新增配置">+</button>
+            </div>
+            <div class="config-list" id="configList">
+                <div class="config-item active" onclick="selectConfig(this, 0)">
+                    <div class="actions">
+                        <button onclick="event.stopPropagation(); editConfig(0)" title="编辑">✏️</button>
+                        <button class="btn-delete" onclick="event.stopPropagation(); deleteConfig(0)" title="删除">🗑️</button>
+                    </div>
+                    <div class="name">项目文档备份</div>
+                    <div class="path">D:\Projects → E:\Backup\Projects</div>
+                </div>
+                <div class="config-item" onclick="selectConfig(this, 1)">
+                    <div class="actions">
+                        <button onclick="event.stopPropagation(); editConfig(1)" title="编辑">✏️</button>
+                        <button class="btn-delete" onclick="event.stopPropagation(); deleteConfig(1)" title="删除">🗑️</button>
+                    </div>
+                    <div class="name">图片同步</div>
+                    <div class="path">C:\Users\Photos → D:\Photos</div>
+                </div>
+                <div class="config-item" onclick="selectConfig(this, 2)">
+                    <div class="actions">
+                        <button onclick="event.stopPropagation(); editConfig(2)" title="编辑">✏️</button>
+                        <button class="btn-delete" onclick="event.stopPropagation(); deleteConfig(2)" title="删除">🗑️</button>
+                    </div>
+                    <div class="name">代码仓库</div>
+                    <div class="path">D:\Code → F:\CodeBackup</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧主内容区 -->
+        <div class="main-content">
+            <!-- 工具栏 -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <select class="select-field">
+                        <option value="1" selected>按文件大小和修改时间</option>
+                        <option value="2">按文件内容</option>
+                    </select>
+                    <button class="btn-icon" onclick="showExcludeModal()" title="排除规则">
+                        <span>🚫</span>
+                        <span class="badge" id="excludeCount">4</span>
+                    </button>
+                </div>
+                <div class="toolbar-center">
+                    <div class="view-toggle">
+                        <span class="toggle-item active" onclick="toggleView(this)">显示全部</span>
+                        <span class="toggle-item" onclick="toggleView(this)">显示差异</span>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-primary" id="btnScan" onclick="startScan()">
+                        <span>🔍</span> 开始扫描
+                    </button>
+                    <button class="btn btn-danger" id="btnStop" onclick="stopScan()" style="display: none;">
+                        <span>⏹</span> 停止
+                    </button>
+                    <button class="btn btn-success" onclick="startSync()">
+                        <span>🔄</span> 同步
+                    </button>
+                </div>
+            </div>
+
+            <!-- 树形对比区 -->
+            <div class="tree-compare">
+                <!-- 源文件树 -->
+                <div class="tree-panel">
+                    <div class="tree-header">
+                        <span>源文件夹</span>
+                        <span class="path">D:\Projects</span>
+                    </div>
+                    <div class="tree-content" id="sourceTree">
+                        <!-- 根目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">Projects</span>
+                            <span class="tree-info">12 项</span>
+                        </div>
+                        <!-- 一级目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">src</span>
+                            <span class="tree-info">8 项</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 二级目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">main</span>
+                            <span class="tree-info">5 项</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 文件 -->
+                        <div class="tree-node" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">App.java</span>
+                            <span class="tree-info">2.3 KB</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <div class="tree-node diff" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">Main.java</span>
+                            <span class="tree-info">1.8 KB</span>
+                            <span class="tree-status diff"></span>
+                        </div>
+                        <div class="tree-node" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">Utils.java</span>
+                            <span class="tree-info">3.5 KB</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 二级目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">test</span>
+                            <span class="tree-info">3 项</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 一级目录 -->
+                        <div class="tree-node diff" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">docs</span>
+                            <span class="tree-info">4 项</span>
+                            <span class="tree-status diff"></span>
+                        </div>
+                        <div class="tree-node diff" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">README.md</span>
+                            <span class="tree-info">5.2 KB</span>
+                            <span class="tree-status diff"></span>
+                        </div>
+                        <div class="tree-node" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">CHANGELOG.md</span>
+                            <span class="tree-info">2.1 KB</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 一级目录 - 源有目标无 -->
+                        <div class="tree-node missing" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'source')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">config</span>
+                            <span class="tree-info">2 项</span>
+                            <span class="tree-status missing"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 目标文件树 -->
+                <div class="tree-panel">
+                    <div class="tree-header">
+                        <span>目标文件夹</span>
+                        <span class="path">E:\Backup\Projects</span>
+                    </div>
+                    <div class="tree-content" id="targetTree">
+                        <!-- 根目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">Projects</span>
+                            <span class="tree-info">12 项</span>
+                        </div>
+                        <!-- 一级目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">src</span>
+                            <span class="tree-info">8 项</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 二级目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">main</span>
+                            <span class="tree-info">5 项</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 文件 -->
+                        <div class="tree-node" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">App.java</span>
+                            <span class="tree-info">2.3 KB</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <div class="tree-node diff" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">Main.java</span>
+                            <span class="tree-info">1.5 KB</span>
+                            <span class="tree-status diff"></span>
+                        </div>
+                        <div class="tree-node" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">Utils.java</span>
+                            <span class="tree-info">3.5 KB</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 二级目录 -->
+                        <div class="tree-node" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">test</span>
+                            <span class="tree-info">3 项</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 一级目录 -->
+                        <div class="tree-node diff" onclick="toggleNode(this)" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow expanded">▶</span>
+                            <span class="tree-icon folder">📁</span>
+                            <span class="tree-name">docs</span>
+                            <span class="tree-info">4 项</span>
+                            <span class="tree-status diff"></span>
+                        </div>
+                        <div class="tree-node diff" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">README.md</span>
+                            <span class="tree-info">3.8 KB</span>
+                            <span class="tree-status diff"></span>
+                        </div>
+                        <div class="tree-node" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow"></span>
+                            <span class="tree-icon file">📄</span>
+                            <span class="tree-name">CHANGELOG.md</span>
+                            <span class="tree-info">2.1 KB</span>
+                            <span class="tree-status same"></span>
+                        </div>
+                        <!-- 一级目录 - 源有目标无，用空白占位 -->
+                        <div class="tree-node missing" oncontextmenu="showContextMenu(event, 'target')">
+                            <span class="tree-indent"></span>
+                            <span class="tree-indent"></span>
+                            <span class="tree-arrow">▶</span>
+                            <span class="tree-icon folder blank">　</span>
+                            <span class="tree-name" style="color: #ccc;">（不存在）</span>
+                            <span class="tree-info"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 状态栏 -->
+            <div class="status-bar">
+                <span class="status-item">
+                    <span class="status-dot green"></span>
+                    已就绪
+                </span>
+                <span class="status-item">源文件: 156 个</span>
+                <span class="status-item">目标文件: 142 个</span>
+                <span class="status-item">差异: 8 个</span>
+                <span class="status-item">上次同步: 2024-01-15 14:30:22</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div class="context-menu" id="contextMenu">
+        <div class="context-menu-item" onclick="addToExcludeRule()">
+            <span class="icon">🚫</span>
+            <span>加入排除规则</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" onclick="syncSelected()">
+            <span class="icon">🔄</span>
+            <span>同步此文件</span>
+        </div>
+        <div class="context-menu-item" onclick="syncFolder()">
+            <span class="icon">📁</span>
+            <span>同步此文件夹</span>
+        </div>
+        <div class="context-menu-divider"></div>
+        <div class="context-menu-item" onclick="copyPath()">
+            <span class="icon">📋</span>
+            <span>复制路径</span>
+        </div>
+        <div class="context-menu-item" onclick="openInExplorer()">
+            <span class="icon">📂</span>
+            <span>在资源管理器中打开</span>
+        </div>
+    </div>
+
+    <!-- 新增配置模态框 -->
+    <div class="modal-overlay" id="addModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>新增同步配置</h3>
+                <span class="modal-close" onclick="hideAddModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">配置名称</label>
+                    <input type="text" class="input-field" placeholder="请输入配置名称">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">源文件夹</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" class="input-field" style="flex: 1;" placeholder="请选择源文件夹">
+                        <button class="btn" style="flex-shrink: 0;">浏览...</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">目标文件夹</label>
+                    <div style="display: flex; gap: 8px;">
+                        <input type="text" class="input-field" style="flex: 1;" placeholder="请选择目标文件夹">
+                        <button class="btn" style="flex-shrink: 0;">浏览...</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" onclick="hideAddModal()">取消</button>
+                <button class="btn btn-primary" onclick="hideAddModal()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 排除规则模态框 -->
+    <div class="modal-overlay exclude-modal" id="excludeModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>排除规则设置</h3>
+                <span class="modal-close" onclick="hideExcludeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="exclude-input-row">
+                    <input type="text" class="input-field" id="excludeInput" placeholder="输入排除规则，如: *.tmp 或 .git">
+                    <button class="btn btn-primary" onclick="addExcludeRule()">新增</button>
+                </div>
+                <div class="exclude-list" id="excludeList">
+                    <div class="exclude-list-item">
+                        <span class="rule-text">*.tmp</span>
+                        <button class="btn-delete" onclick="deleteExcludeRule(this)">&times;</button>
+                    </div>
+                    <div class="exclude-list-item">
+                        <span class="rule-text">.git</span>
+                        <button class="btn-delete" onclick="deleteExcludeRule(this)">&times;</button>
+                    </div>
+                    <div class="exclude-list-item">
+                        <span class="rule-text">node_modules</span>
+                        <button class="btn-delete" onclick="deleteExcludeRule(this)">&times;</button>
+                    </div>
+                    <div class="exclude-list-item">
+                        <span class="rule-text">*.log</span>
+                        <button class="btn-delete" onclick="deleteExcludeRule(this)">&times;</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="hideExcludeModal()">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isScanning = false;
+
+        // 选择配置
+        function selectConfig(element, index) {
+            document.querySelectorAll('.config-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // 编辑配置
+        function editConfig(index) {
+            showAddModal();
+            // 这里可以加载配置数据到模态框
+            document.querySelector('#addModal .modal-header h3').textContent = '编辑同步配置';
+        }
+
+        // 删除配置
+        function deleteConfig(index) {
+            if (confirm('确定要删除此配置吗？')) {
+                const items = document.querySelectorAll('.config-item');
+                if (items[index]) {
+                    items[index].remove();
+                }
+            }
+        }
+
+        // 显示新增配置模态框
+        function showAddModal() {
+            document.getElementById('addModal').classList.add('visible');
+            document.querySelector('#addModal .modal-header h3').textContent = '新增同步配置';
+        }
+
+        // 隐藏新增配置模态框
+        function hideAddModal() {
+            document.getElementById('addModal').classList.remove('visible');
+        }
+
+        // 显示排除规则模态框
+        function showExcludeModal() {
+            document.getElementById('excludeModal').classList.add('visible');
+        }
+
+        // 隐藏排除规则模态框
+        function hideExcludeModal() {
+            document.getElementById('excludeModal').classList.remove('visible');
+        }
+
+        // 添加排除规则
+        function addExcludeRule() {
+            const input = document.getElementById('excludeInput');
+            const value = input.value.trim();
+            if (!value) return;
+
+            const list = document.getElementById('excludeList');
+            const item = document.createElement('div');
+            item.className = 'exclude-list-item';
+            item.innerHTML = `
+                <span class="rule-text">${value}</span>
+                <button class="btn-delete" onclick="deleteExcludeRule(this)">&times;</button>
+            `;
+            list.appendChild(item);
+            input.value = '';
+            updateExcludeCount();
+        }
+
+        // 删除排除规则
+        function deleteExcludeRule(btn) {
+            btn.closest('.exclude-list-item').remove();
+            updateExcludeCount();
+        }
+
+        // 更新排除规则数量
+        function updateExcludeCount() {
+            const count = document.querySelectorAll('.exclude-list-item').length;
+            document.getElementById('excludeCount').textContent = count;
+        }
+
+        // 切换树节点展开/折叠
+        function toggleNode(element) {
+            const arrow = element.querySelector('.tree-arrow');
+            if (arrow && arrow.textContent) {
+                arrow.classList.toggle('expanded');
+            }
+        }
+
+        // 切换视图（显示全部/显示差异）
+        function toggleView(element) {
+            document.querySelectorAll('.view-toggle .toggle-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // 显示右键菜单
+        function showContextMenu(event, treeType) {
+            event.preventDefault();
+            const menu = document.getElementById('contextMenu');
+            menu.style.left = event.clientX + 'px';
+            menu.style.top = event.clientY + 'px';
+            menu.classList.add('visible');
+            menu.dataset.treeType = treeType;
+        }
+
+        // 隐藏右键菜单
+        function hideContextMenu() {
+            document.getElementById('contextMenu').classList.remove('visible');
+        }
+
+        // 添加到排除规则
+        function addToExcludeRule() {
+            hideContextMenu();
+            showExcludeModal();
+            // 这里可以获取选中的文件名并填入输入框
+        }
+
+        // 同步选中的文件
+        function syncSelected() {
+            const menu = document.getElementById('contextMenu');
+            const treeType = menu.dataset.treeType;
+            if (treeType === 'target') {
+                alert('只能从源文件同步到目标文件夹');
+            } else {
+                alert('开始同步选中的文件...');
+            }
+            hideContextMenu();
+        }
+
+        // 同步文件夹
+        function syncFolder() {
+            const menu = document.getElementById('contextMenu');
+            const treeType = menu.dataset.treeType;
+            if (treeType === 'target') {
+                alert('只能从源文件同步到目标文件夹');
+            } else {
+                alert('开始同步文件夹...');
+            }
+            hideContextMenu();
+        }
+
+        // 复制路径
+        function copyPath() {
+            alert('路径已复制到剪贴板');
+            hideContextMenu();
+        }
+
+        // 在资源管理器中打开
+        function openInExplorer() {
+            alert('正在打开资源管理器...');
+            hideContextMenu();
+        }
+
+        // 开始扫描
+        function startScan() {
+            isScanning = true;
+            document.getElementById('btnScan').style.display = 'none';
+            document.getElementById('btnStop').style.display = 'flex';
+            alert('开始扫描文件差异...');
+        }
+
+        // 停止扫描
+        function stopScan() {
+            isScanning = false;
+            document.getElementById('btnScan').style.display = 'flex';
+            document.getElementById('btnStop').style.display = 'none';
+            alert('扫描已停止');
+        }
+
+        // 开始同步
+        function startSync() {
+            if (confirm('确认将源文件夹的差异部分同步到目标文件夹？')) {
+                alert('开始同步...');
+            }
+        }
+
+        // 回车添加排除规则
+        document.getElementById('excludeInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addExcludeRule();
+            }
+        });
+
+        // 点击其他地方隐藏右键菜单
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.context-menu')) {
+                hideContextMenu();
+            }
+        });
+
+        // 阻止右键菜单的默认行为
+        document.addEventListener('contextmenu', function(event) {
+            if (!event.target.closest('.tree-node')) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

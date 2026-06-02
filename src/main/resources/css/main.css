@@ -1,0 +1,5 @@
+.bg-default{
+    -fx-background-color: -color-bg-inset;
+    -fx-border-width: 0 2 0 0;
+    -fx-border-color: -color-bg-overlay;
+}

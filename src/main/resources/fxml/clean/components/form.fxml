@@ -26,8 +26,7 @@
                                     <Tile title="文件夹">
                                         <action>
                                             <InputGroup prefWidth="350">
-                                                <TextField fx:id="folder" HBox.hgrow="ALWAYS" promptText="请选择文件夹"
-                                                           editable="false"/>
+                                                <TextField fx:id="folder" HBox.hgrow="ALWAYS" promptText="请选择文件夹"/>
                                                 <Button>
                                                     <graphic>
                                                         <FontIcon iconLiteral="eva-folder-outline"

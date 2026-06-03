@@ -123,7 +123,9 @@ public class CleanController implements Initializable {
         CleanFormController controller = formResource.controller();
         controller.setProperty(property);
         controller.setOnChange(this::onPropertyChange);
-        formStage.showAndWait();
+        if (!formStage.isShowing()) {
+            formStage.showAndWait();
+        }
     }
 
     private void onPropertyChange(CleanProperty property) {

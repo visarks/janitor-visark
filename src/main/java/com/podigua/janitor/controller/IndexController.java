@@ -71,7 +71,7 @@ public class IndexController implements Initializable {
 
     private void showSync() {
         if (syncView == null) {
-            Resources<Object, Parent> resources = Loaders.loader("/fxml/sync.fxml");
+            Resources<Object, Parent> resources = Loaders.loader("/fxml/sync/index.fxml");
             syncView = resources.parent();
         }
         rootPane.setCenter(syncView);

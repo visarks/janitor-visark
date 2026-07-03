@@ -5,16 +5,13 @@ import com.podigua.janitor.lang.Resources;
 import com.podigua.janitor.property.SettingProperty;
 import com.podigua.janitor.store.StoreFactory;
 import com.podigua.janitor.utils.Loaders;
-import com.podigua.path.Paths;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HeaderBar;
-import javafx.stage.DirectoryChooser;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
-import java.io.File;
 import java.io.IOException;
 
 public class JanitorApplication extends Application {
@@ -32,9 +29,5 @@ public class JanitorApplication extends Application {
         stage.initStyle(StageStyle.EXTENDED);
         stage.setMaximized(true);
         stage.show();
-        new Thread(() -> {
-            DirectoryChooser chooser = new DirectoryChooser();
-            chooser.setInitialDirectory(new File(Paths.desktop()));
-        }).start();
     }
 }
